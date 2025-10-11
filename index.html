@@ -941,13 +941,13 @@ background-color: #dc2626;
         );
         
         // 將問題列表設置為單一字段
-        formData.set('problem', problemList.join('；'));
+        formData.set('problems', problemList.join('；'));
         
         // 設置數量為空（提交問題時不需要數量）
         formData.set('qty', '');
       } else {
         // 借用/歸還時，設置問題為空
-        formData.set('problem', '');
+        formData.set('problems', '');
       }
       
       let isTimeout = false;

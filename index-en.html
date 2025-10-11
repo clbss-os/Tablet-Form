@@ -608,7 +608,7 @@
             Name Abbreviation
             <span class="label-tip">e.g.: <strong>cbs</strong> (2 or more English letters only)</span>
           </label>
-          <input name="name" id="name" required placeholder="Please enter English letter abbreviation, e.g.: cbs">
+          <input name="name" id="name" required placeholder="Please enter English letters abbreviation, e.g.: cbs">
           <div class="hint" id="nameHint">⚠️ Only 2 or more English letters (A-Z, a-z) are allowed, no numbers or symbols</div>
         </div>
 
@@ -828,13 +828,13 @@
         );
         
         // Set problem list as a single field
-        formData.set('problem', problemList.join('；'));
+        formData.set('problems', problemList.join('；'));
         
         // Set quantity to empty (not needed when submitting issue)
         formData.set('qty', '');
       } else {
         // For borrow/return, set problem to empty
-        formData.set('problem', '');
+        formData.set('problems', '');
       }
       
       let isTimeout = false;
