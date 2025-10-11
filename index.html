@@ -811,7 +811,7 @@ background-color: #dc2626;
     </footer>
 
   <script>
-    const apiUrl = "https://script.google.com/macros/s/AKfycbzNewf3dWCmQEx0ncxQGUl5cVTvfFvl6291w1ltX7rqdu724y7ENRIkaNM1O0TEcptkog/exec";
+    const apiUrl = "https://script.google.com/macros/s/AKfycbyfqF8Pzd6HTa-4mmw9nr1Wprrga28-SbDN8gXnfT2Gsrn_/exec";
 
     // Real-time clock
     function updateTime() {
@@ -854,8 +854,11 @@ background-color: #dc2626;
           qtyInput.setAttribute('required', 'required');
           
           // 清空問題選項
-          document.querySelectorAll('input[name="problem"]').forEach(cb => cb.checked = false);
-          document.getElementById('otherProblem').value = '';
+          document.querySelectorAll('.problem-checkbox').forEach(cb => cb.checked = false);
+          const otherTextInput = document.getElementById('otherProblemText');
+          if (otherTextInput) {
+            otherTextInput.value = '';
+          }
         }
       });
     });
@@ -870,17 +873,6 @@ background-color: #dc2626;
           option.classList.remove('checked');
         }
       });
-    });
-
-    // Show/hide "其他問題" input
-    document.getElementById('problemOther').addEventListener('change', function() {
-      const otherProblemGroup = document.getElementById('otherProblemGroup');
-      if (this.checked) {
-        otherProblemGroup.classList.remove('hidden');
-      } else {
-        otherProblemGroup.classList.add('hidden');
-        document.getElementById('otherProblem').value = '';
-      }
     });
 
     // Name validation
@@ -909,6 +901,34 @@ background-color: #dc2626;
       
       // 如果是提交問題，檢查是否至少添加一個問題
       if (type === '提交問題') {
+        // 先保存當前勾選的問題
+        const gradeValue = document.getElementById('grade').value;
+        const studentIdValue = document.getElementById('studentId').value.trim();
+        
+        if (gradeValue && studentIdValue) {
+          problemCheckboxes.forEach(checkbox => {
+            if (checkbox.checked) {
+              if (checkbox.value === '其他') {
+                const otherText = otherProblemText.value.trim();
+                if (otherText) {
+                  selectedProblems.push({
+                    grade: gradeValue,
+                    studentId: studentIdValue,
+                    problem: '其他：' + otherText
+                  });
+                }
+              } else {
+                selectedProblems.push({
+                  grade: gradeValue,
+                  studentId: studentIdValue,
+                  problem: checkbox.value
+                });
+              }
+            }
+          });
+        }
+        
+        // 檢查是否至少有一個問題
         if (selectedProblems.length === 0) {
           message.textContent = '請至少添加一個問題';
           message.className = 'message error';
@@ -1044,48 +1064,58 @@ background-color: #dc2626;
       }
     });
 
-    // 更新已選問題列表
+    // 更新已選問題列表（即時顯示當前勾選的問題）
     function updateSelectedProblems() {
       // 檢查是否選擇了班級和學號
       const gradeValue = document.getElementById('grade').value;
       const studentIdValue = document.getElementById('studentId').value.trim();
       
       if (!gradeValue || !studentIdValue) {
-        // 如果沒有班級或學號，不顯示已選問題
-        selectedProblemsContainer.classList.add('hidden');
+        // 如果沒有班級或學號，只顯示已保存的問題
+        renderSelectedProblems();
         return;
       }
       
-      // 收集選中的問題
-      selectedProblems = [];
-      problemCheckboxes.forEach(checkbox => {
-        if (checkbox.checked) {
-          if (checkbox.value === '其他') {
-            const otherText = otherProblemText.value.trim();
-            if (otherText) {
-              selectedProblems.push({
-                grade: gradeValue,
-                studentId: studentIdValue,
-                problem: '其他：' + otherText
-              });
-            }
-          } else {
-            selectedProblems.push({
-              grade: gradeValue,
-              studentId: studentIdValue,
-              problem: checkbox.value
-            });
-          }
-        }
-      });
-      
-      // 更新顯示
+      // 渲染已保存的問題 + 當前勾選的問題
       renderSelectedProblems();
     }
 
-    // 渲染已選問題列表
+    // 渲染已選問題列表（顯示已保存的 + 當前勾選的）
     function renderSelectedProblems() {
-      if (selectedProblems.length === 0) {
+      const gradeValue = document.getElementById('grade').value;
+      const studentIdValue = document.getElementById('studentId').value.trim();
+      
+      // 收集當前勾選的問題（臨時顯示）
+      const currentProblems = [];
+      if (gradeValue && studentIdValue) {
+        problemCheckboxes.forEach(checkbox => {
+          if (checkbox.checked) {
+            if (checkbox.value === '其他') {
+              const otherText = otherProblemText.value.trim();
+              if (otherText) {
+                currentProblems.push({
+                  grade: gradeValue,
+                  studentId: studentIdValue,
+                  problem: '其他：' + otherText,
+                  isCurrent: true
+                });
+              }
+            } else {
+              currentProblems.push({
+                grade: gradeValue,
+                studentId: studentIdValue,
+                problem: checkbox.value,
+                isCurrent: true
+              });
+            }
+          }
+        });
+      }
+      
+      // 合併已保存的問題和當前勾選的問題
+      const allProblems = [...selectedProblems, ...currentProblems];
+      
+      if (allProblems.length === 0) {
         selectedProblemsContainer.classList.add('hidden');
         return;
       }
@@ -1093,32 +1123,31 @@ background-color: #dc2626;
       selectedProblemsContainer.classList.remove('hidden');
       selectedProblemsList.innerHTML = '';
       
-      selectedProblems.forEach((item, index) => {
+      allProblems.forEach((item, index) => {
         const div = document.createElement('div');
         div.className = 'selected-problem-item';
-        div.innerHTML = `
-          <span>${item.grade} - ${item.studentId} | ${item.problem}</span>
-          <button type="button" class="remove-problem-btn" onclick="removeProblem(${index})">❌ 刪除</button>
-        `;
+        
+        if (item.isCurrent) {
+          // 當前勾選的問題（臨時）- 不顯示刪除按鈕
+          div.innerHTML = `
+            <span>${item.grade} - ${item.studentId} | ${item.problem}</span>
+          `;
+        } else {
+          // 已保存的問題 - 顯示刪除按鈕
+          div.innerHTML = `
+            <span>${item.grade} - ${item.studentId} | ${item.problem}</span>
+            <button type="button" class="remove-problem-btn" onclick="removeProblem(${index})">❌ 刪除</button>
+          `;
+        }
+        
         selectedProblemsList.appendChild(div);
       });
     }
 
-    // 刪除問題
+    // 刪除問題（只能刪除已保存的問題）
     function removeProblem(index) {
-      // 找到對應的問題並取消勾選
-      const problemToRemove = selectedProblems[index];
-      problemCheckboxes.forEach(checkbox => {
-        const checkboxProblem = checkbox.value === '其他' ? '其他：' + otherProblemText.value.trim() : checkbox.value;
-        if (checkboxProblem === problemToRemove.problem) {
-          checkbox.checked = false;
-          if (checkbox.value === '其他') {
-            otherProblemText.value = '';
-            otherProblemGroup.classList.add('hidden');
-          }
-        }
-      });
-      updateSelectedProblems();
+      selectedProblems.splice(index, 1);
+      renderSelectedProblems();
     }
 
     // 修改類型選擇邏輯
@@ -1170,14 +1199,78 @@ background-color: #dc2626;
       });
     });
 
-    // 監聽班級和學號變化，自動更新已選問題列表
+    // 監聽班級和學號變化，保留已選問題並清空 checkbox
+    let lastGrade = '';
+    let lastStudentId = '';
+    
     document.getElementById('grade').addEventListener('change', function() {
-      updateSelectedProblems();
+      const currentGrade = this.value;
+      const currentStudentId = document.getElementById('studentId').value.trim();
+      
+      // 如果之前有選擇過班級和學號，且有勾選的問題，先保存它們
+      if (lastGrade && lastStudentId && (lastGrade !== currentGrade || lastStudentId !== currentStudentId)) {
+        saveCurrentProblems();
+      }
+      
+      lastGrade = currentGrade;
+      lastStudentId = currentStudentId;
+      
+      // 清空所有 checkbox
+      clearAllCheckboxes();
+      
+      // 渲染已保存的問題
+      renderSelectedProblems();
     });
 
     document.getElementById('studentId').addEventListener('input', function() {
-      updateSelectedProblems();
+      const currentGrade = document.getElementById('grade').value;
+      const currentStudentId = this.value.trim();
+      
+      // 如果之前有選擇過班級和學號，且有勾選的問題，先保存它們
+      if (lastGrade && lastStudentId && (lastGrade !== currentGrade || lastStudentId !== currentStudentId)) {
+        saveCurrentProblems();
+      }
+      
+      lastGrade = currentGrade;
+      lastStudentId = currentStudentId;
+      
+      // 清空所有 checkbox
+      clearAllCheckboxes();
+      
+      // 渲染已保存的問題
+      renderSelectedProblems();
     });
+
+    // 保存當前勾選的問題
+    function saveCurrentProblems() {
+      problemCheckboxes.forEach(checkbox => {
+        if (checkbox.checked) {
+          if (checkbox.value === '其他') {
+            const otherText = otherProblemText.value.trim();
+            if (otherText) {
+              selectedProblems.push({
+                grade: lastGrade,
+                studentId: lastStudentId,
+                problem: '其他：' + otherText
+              });
+            }
+          } else {
+            selectedProblems.push({
+              grade: lastGrade,
+              studentId: lastStudentId,
+              problem: checkbox.value
+            });
+          }
+        }
+      });
+    }
+
+    // 清空所有 checkbox
+    function clearAllCheckboxes() {
+      problemCheckboxes.forEach(cb => cb.checked = false);
+      otherProblemText.value = '';
+      otherProblemGroup.classList.add('hidden');
+    }
 
   </script>
 </body>
