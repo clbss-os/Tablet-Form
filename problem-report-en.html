@@ -978,10 +978,10 @@
         clearTimeout(timeoutId);
         
         if (text.trim() === "OK") {
-          message.textContent = '提交成功！正在跳轉...';
+          message.textContent = 'Submission successful! Redirecting...';
           message.className = 'message success';
           setTimeout(() => {
-            window.location.href = "problem-success.html";
+            window.location.href = "problem-success-en.html";
           }, 1500);
         } else {
           message.textContent = 'Submission failed, please try again later';
@@ -1001,7 +1001,7 @@
 
     // Go back to home
     function goBack() {
-      window.location.href = 'index.html';
+      window.location.href = 'index-en.html';
     }
   </script>
 </body>
