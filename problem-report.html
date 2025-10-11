@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>iPad 問題報告 - 佛教志蓮中學</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* 使用與 index.html 相同的樣式 */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Microsoft JhengHei', '微軟正黑體', 'PingFang TC', 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+      min-height: 100vh;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 1rem 0;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .school-logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-icon {
+      width: 50px;
+      height: 50px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      border: 2px solid #e5e7eb;
+    }
+
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .school-name {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #1e3a8a;
+      letter-spacing: 1px;
+    }
+
+    .school-name-en {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .main-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    .form-card {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+    }
+
+    .form-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #ef4444, #f97316, #eab308, #22c55e, #3b82f6, #8b5cf6);
+      border-radius: 20px 20px 0 0;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .form-title {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #1e3a8a;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+
+    .form-subtitle {
+      color: #6b7280;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .datetime {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: 500;
+      display: inline-block;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+    }
+
+    .form-group {
+      margin-bottom: 2rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 0.8rem;
+    }
+
+    .label-tip {
+      font-size: 0.9rem;
+      color: #6b7280;
+      font-weight: 400;
+      margin-left: 0.5rem;
+    }
+
+    .form-description {
+      color: #6b7280;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: white;
+      font-family: inherit;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    }
+
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 3rem;
+    }
+
+    .checkbox-container {
+      background: linear-gradient(135deg, #f8fafc 0%, #e5e7eb 100%);
+      border: 2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: white;
+    }
+
+    .checkbox-label:hover {
+      border-color: #3b82f6;
+      background: #eff6ff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+    }
+
+    .checkbox-label:has(input:checked) {
+      border-color: #2563eb;
+      background: #dbeafe;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      margin-right: 0.75rem;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #2563eb;
+    }
+
+    .checkbox-label span {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 1.2rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 1.5rem;
+      box-shadow: 0 8px 16px rgba(30, 58, 138, 0.3);
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(30, 58, 138, 0.4);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .back-btn {
+      background: #6b7280;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .back-btn:hover {
+      background: #4b5563;
+      transform: translateY(-2px);
+    }
+
+    .message {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 600;
+      min-height: 1.5rem;
+      margin-top: 1rem;
+      padding: 0.8rem;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .message.success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      display: block;
+    }
+
+    .message.error {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      display: block;
+    }
+
+    .message.info {
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      display: block;
+    }
+
+    .loading {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 0.75rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 768px) {
+      .checkbox-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-card {
+        padding: 2rem 1.5rem;
+      }
+
+      .form-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="school-logo">
+        <div class="logo-icon">
+          <img src="school-logo.png" alt="佛教志蓮中學校徽" />
+        </div>
+        <div>
+          <div class="school-name">佛教志蓮中學</div>
+          <div class="school-name-en">CHI LIN BUDDHIST SCHOOL</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <div class="form-card">
+      <div class="form-header">
+        <h1 class="form-title">iPad 問題報告</h1>
+        <p class="form-subtitle">iPad Problem Report Form</p>
+        <div class="datetime" id="datetime"></div>
+      </div>
+
+      <form id="problemForm" autocomplete="off">
+        <!-- 姓名縮寫 -->
+        <div class="form-group">
+          <label for="name" class="form-label">
+            姓名縮寫
+            <span class="label-tip">例如：<strong>cbs</strong>（只限2個或以上英文字母）</span>
+          </label>
+          <input type="text" name="name" id="name" required placeholder="請輸入全英文字母縮寫，例如：cbs">
+        </div>
+
+        <!-- 班級 -->
+        <div class="form-group">
+          <label for="grade" class="form-label">班級</label>
+          <select name="grade" id="grade" required>
+            <option value="" disabled selected>請選擇班級</option>
+            <option value="1A">1A</option>
+            <option value="1B">1B</option>
+            <option value="1C">1C</option>
+            <option value="2A">2A</option>
+            <option value="2B">2B</option>
+            <option value="2C">2C</option>
+            <option value="3A">3A</option>
+            <option value="3B">3B</option>
+            <option value="3C">3C</option>
+            <option value="4A">4A</option>
+            <option value="4B">4B</option>
+            <option value="4C">4C</option>
+            <option value="5A">5A</option>
+            <option value="5B">5B</option>
+            <option value="5C">5C</option>
+            <option value="6A">6A</option>
+            <option value="6B">6B</option>
+            <option value="6C">6C</option>
+          </select>
+        </div>
+
+        <!-- 學號 -->
+        <div class="form-group">
+          <label for="studentId" class="form-label">學號</label>
+          <input type="text" name="studentId" id="studentId" required placeholder="請輸入學號，例如：12345">
+        </div>
+
+        <!-- 問題類型 -->
+        <div class="form-group">
+          <label class="form-label">問題類型（可多選）</label>
+          <p class="form-description">請選擇您遇到的問題，可以選擇多個選項</p>
+          
+          <div class="checkbox-container">
+            <div class="checkbox-grid">
+              <label class="checkbox-label">
+                <input type="checkbox" class="problem-checkbox" data-input="batteryInput" value="電池問題">
+                <span>電池問題（電力不足）</span>
+              </label>
+              
+              <label class="checkbox-label">
+                <input type="checkbox" class="problem-checkbox" data-input="wifiInput" value="WiFi 問題">
+                <span>WiFi 問題（連接問題）</span>
+              </label>
+              
+              <label class="checkbox-label">
+                <input type="checkbox" class="problem-checkbox" data-input="internetInput" value="上網問題">
+                <span>上網問題（無法上網）</span>
+              </label>
+              
+              <label class="checkbox-label">
+                <input type="checkbox" class="problem-checkbox" data-input="appInput" value="程式問題">
+                <span>程式問題（程式相關）</span>
+              </label>
+              
+              <label class="checkbox-label">
+                <input type="checkbox" class="problem-checkbox" data-input="powerInput" value="開不到機">
+                <span>開不到機（無法開機）</span>
+              </label>
+              
+              <label class="checkbox-label">
+                <input type="checkbox" class="problem-checkbox" data-input="otherInput" value="其他">
+                <span>其他</span>
+              </label>
+            </div>
+            
+            <!-- 只有程式問題和其他才有輸入框 -->
+            <div class="hidden problem-detail-input" id="appInput" style="margin-top: 1rem;">
+              <textarea class="detail-text" placeholder="請詳細描述程式問題" rows="3" style="width: 100%; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem; resize: vertical; font-family: inherit;"></textarea>
+              <div style="text-align: right; margin-top: 0.5rem;">
+                <button type="button" class="confirm-detail-btn" data-problem="程式問題" style="background: #10b981; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 8px; font-size: 0.9rem; cursor: pointer; font-weight: 500;">確定</button>
+              </div>
+            </div>
+            
+            <div class="hidden problem-detail-input" id="otherInput" style="margin-top: 1rem;">
+              <textarea class="detail-text" placeholder="請輸入其他問題" rows="3" style="width: 100%; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem; resize: vertical; font-family: inherit;"></textarea>
+              <div style="text-align: right; margin-top: 0.5rem;">
+                <button type="button" class="confirm-detail-btn" data-problem="其他" style="background: #10b981; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 8px; font-size: 0.9rem; cursor: pointer; font-weight: 500;">確定</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 已添加的記錄列表 -->
+        <div id="recordsList" style="display: none; margin-bottom: 2rem; margin-top: 1.5rem;">
+          <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; color: #1f2937;">已添加的記錄</h3>
+          <div id="recordsContainer"></div>
+        </div>
+
+        <!-- 訊息提示 -->
+        <div class="message" id="message"></div>
+
+        <!-- 提交問題報告按鈕 -->
+        <button type="button" class="submit-btn" id="submitAllBtn" style="margin-bottom: 1rem; margin-top: 1.5rem;">
+          <span id="submitAllText">提交問題報告</span>
+        </button>
+        
+        <!-- 返回按鈕 -->
+        <button type="button" class="back-btn" onclick="goBack()">返回首頁</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const apiUrl = "https://script.google.com/macros/s/AKfycbzxc5G16LxUf6tNVnLV4jkE_MkiOslq867p0lqroGAM0YRRTfNE2E2jxGlLUPFSOVSTAA/exec";
+
+    // Real-time clock
+    function updateTime() {
+      const now = new Date();
+      const formatter = (num) => String(num).padStart(2, '0');
+      document.getElementById("datetime").textContent =
+        `${now.getFullYear()}年${formatter(now.getMonth() + 1)}月${formatter(now.getDate())}日 ${formatter(now.getHours())}:${formatter(now.getMinutes())}:${formatter(now.getSeconds())}`;
+    }
+    setInterval(updateTime, 1000);
+    updateTime();
+
+    // Show/hide input fields for each problem type
+    document.querySelectorAll('.problem-checkbox').forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        const inputId = this.getAttribute('data-input');
+        const inputGroup = document.getElementById(inputId);
+        
+        // 只有程式問題和其他才有輸入框
+        const hasInput = (inputId === 'appInput' || inputId === 'otherInput');
+        
+        if (this.checked) {
+          if (hasInput && inputGroup) {
+            // 顯示輸入框
+            inputGroup.classList.remove('hidden');
+            // 有輸入框的問題，等待用戶點擊確定按鈕
+          } else {
+            // 沒有輸入框的問題，直接添加記錄
+            setTimeout(() => autoAddRecord(), 100);
+          }
+        } else {
+          if (hasInput && inputGroup) {
+            inputGroup.classList.add('hidden');
+            const inputField = inputGroup.querySelector('.detail-text');
+            if (inputField) {
+              inputField.value = '';
+            }
+          }
+        }
+      });
+    });
+
+    // 清空所有 checkbox 的函數
+    function clearAllCheckboxes() {
+      document.querySelectorAll('.problem-checkbox').forEach(cb => {
+        cb.checked = false;
+        const inputId = cb.getAttribute('data-input');
+        const inputGroup = document.getElementById(inputId);
+        if (inputGroup) {
+          inputGroup.classList.add('hidden');
+          const inputField = inputGroup.querySelector('.detail-text');
+          if (inputField) {
+            inputField.value = '';
+          }
+        }
+      });
+    }
+
+    // 班級變更時清空 checkbox
+    document.getElementById('grade').addEventListener('change', function() {
+      clearAllCheckboxes();
+    });
+
+    // 學號變更時清空 checkbox
+    document.getElementById('studentId').addEventListener('input', function() {
+      clearAllCheckboxes();
+    });
+
+    // Name validation
+    document.getElementById('name').addEventListener('input', function() {
+      const value = this.value;
+      if (value && (!/^[A-Za-z]+$/.test(value) || value.length < 2)) {
+        this.setCustomValidity("請輸入2個或以上英文字母");
+      } else {
+        this.setCustomValidity("");
+      }
+    });
+
+    // 確定按鈕監聽器 - 顯示確認文字後添加記錄
+    document.querySelectorAll('.confirm-detail-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const problemType = this.getAttribute('data-problem');
+        const textarea = this.parentElement.previousElementSibling;
+        
+        if (textarea && textarea.value.trim()) {
+          // 顯示確認訊息
+          const confirmDiv = document.createElement('div');
+          confirmDiv.style.cssText = 'margin-top: 0.5rem; padding: 0.75rem; background: #d1fae5; border: 1px solid #10b981; border-radius: 8px; color: #065f46; font-size: 0.9rem;';
+          confirmDiv.textContent = '✓ 已確認：' + textarea.value;
+          
+          // 移除舊的確認訊息（如果有）
+          const oldConfirm = this.parentElement.parentElement.querySelector('.confirm-message');
+          if (oldConfirm) {
+            oldConfirm.remove();
+          }
+          
+          // 添加確認訊息
+          confirmDiv.className = 'confirm-message';
+          this.parentElement.parentElement.appendChild(confirmDiv);
+          
+          // 禁用確定按鈕
+          this.disabled = true;
+          this.style.opacity = '0.5';
+          this.style.cursor = 'not-allowed';
+          
+          // 自動添加記錄到列表
+          setTimeout(() => autoAddRecord(), 300);
+        } else {
+          // 沒有填寫，提示用戶
+          const message = document.getElementById('message');
+          message.textContent = '請填寫詳細描述';
+          message.className = 'message error';
+        }
+      });
+    });
+
+    // 存儲所有記錄
+    let allRecords = [];
+
+    // 自動添加記錄功能
+    function autoAddRecord() {
+      const message = document.getElementById('message');
+      
+      // 驗證必填欄位
+      const grade = document.getElementById('grade').value;
+      const name = document.getElementById('name').value.trim();
+      const studentId = document.getElementById('studentId').value.trim();
+      
+      if (!grade) {
+        message.textContent = '請選擇班級';
+        message.className = 'message error';
+        return;
+      }
+      
+      if (!name || !/^[A-Za-z]+$/.test(name) || name.length < 2) {
+        message.textContent = '請輸入正確的姓名縮寫（2個或以上英文字母）';
+        message.className = 'message error';
+        return;
+      }
+      
+      if (!studentId) {
+        message.textContent = '請輸入學號';
+        message.className = 'message error';
+        return;
+      }
+      
+      // 收集勾選的問題及詳細描述
+      const problems = [];
+      document.querySelectorAll('.problem-checkbox:checked').forEach(cb => {
+        const inputId = cb.getAttribute('data-input');
+        const inputGroup = document.getElementById(inputId);
+        const detailText = inputGroup ? inputGroup.querySelector('.detail-text') : null;
+        const detail = detailText ? detailText.value.trim() : '';
+        
+        if (detail) {
+          problems.push(cb.value + '：' + detail);
+        } else {
+          problems.push(cb.value);
+        }
+      });
+      
+      if (problems.length === 0) {
+        message.textContent = '請至少選擇一個問題類型';
+        message.className = 'message error';
+        return;
+      }
+      
+      // 創建記錄對象
+      const record = {
+        grade: grade,
+        name: name,
+        studentId: studentId,
+        problems: problems,
+        problemsText: problems.join('；')
+      };
+      
+      // 添加到記錄列表
+      allRecords.push(record);
+      
+      // 顯示記錄
+      displayRecords();
+      
+      // 清空問題選擇（但保留班級、姓名、學號）
+      document.querySelectorAll('.problem-checkbox').forEach(cb => {
+        cb.checked = false;
+        const inputId = cb.getAttribute('data-input');
+        const inputGroup = document.getElementById(inputId);
+        if (inputGroup) {
+          inputGroup.classList.add('hidden');
+          const inputField = inputGroup.querySelector('.detail-text');
+          if (inputField) {
+            inputField.value = '';
+          }
+        }
+      });
+      
+      message.textContent = '✓ 記錄已添加！可以繼續添加更多記錄或提交所有記錄';
+      message.className = 'message success';
+      
+      // 顯示提交所有記錄按鈕
+      document.getElementById('submitAllBtn').style.display = 'block';
+    }
+
+    // 顯示記錄列表
+    function displayRecords() {
+      const container = document.getElementById('recordsContainer');
+      const recordsList = document.getElementById('recordsList');
+      
+      if (allRecords.length === 0) {
+        recordsList.style.display = 'none';
+        return;
+      }
+      
+      recordsList.style.display = 'block';
+      container.innerHTML = '';
+      
+      allRecords.forEach((record, index) => {
+        const recordDiv = document.createElement('div');
+        recordDiv.style.cssText = 'background: #f3f4f6; padding: 1rem; border-radius: 8px; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;';
+        
+        const infoDiv = document.createElement('div');
+        infoDiv.style.cssText = 'flex: 1;';
+        infoDiv.innerHTML = `
+          <div style="font-weight: 600; color: #1f2937; margin-bottom: 0.25rem;">
+            ${record.grade} ${record.studentId}號 - ${record.name}
+          </div>
+          <div style="font-size: 0.9rem; color: #6b7280;">
+            ${record.problems.join('、')}
+          </div>
+        `;
+        
+        const deleteBtn = document.createElement('button');
+        deleteBtn.type = 'button';
+        deleteBtn.textContent = '刪除';
+        deleteBtn.style.cssText = 'background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem;';
+        deleteBtn.onclick = function() {
+          allRecords.splice(index, 1);
+          displayRecords();
+          if (allRecords.length === 0) {
+            document.getElementById('submitAllBtn').style.display = 'none';
+            document.getElementById('message').textContent = '';
+          }
+        };
+        
+        recordDiv.appendChild(infoDiv);
+        recordDiv.appendChild(deleteBtn);
+        container.appendChild(recordDiv);
+      });
+    }
+
+    // 提交問題報告
+    document.getElementById('submitAllBtn').addEventListener('click', async function() {
+      // 檢查是否勾選了任何問題或已有記錄
+      const checkedProblems = document.querySelectorAll('.problem-checkbox:checked');
+      if (checkedProblems.length === 0 && allRecords.length === 0) {
+        const message = document.getElementById('message');
+        message.textContent = '請至少選擇一個問題類型';
+        message.className = 'message error';
+        message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      
+      // 檢查必填欄位
+      const name = document.querySelector('input[name="name"]').value.trim();
+      const grade = document.querySelector('select[name="grade"]').value;
+      const studentId = document.querySelector('input[name="studentId"]').value.trim();
+      
+      if (!name || !grade || grade === '請選擇班級' || !studentId) {
+        const message = document.getElementById('message');
+        message.textContent = '請填寫所有必填欄位';
+        message.className = 'message error';
+        message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      
+      // 檢查有輸入框的問題是否已填寫
+      let hasUnconfirmedInput = false;
+      checkedProblems.forEach(cb => {
+        const inputId = cb.getAttribute('data-input');
+        if (inputId === 'appInput' || inputId === 'otherInput') {
+          const inputGroup = document.getElementById(inputId);
+          const textarea = inputGroup.querySelector('.detail-text');
+          const confirmBtn = inputGroup.querySelector('.confirm-detail-btn');
+          if (textarea && textarea.value.trim() && !confirmBtn.disabled) {
+            hasUnconfirmedInput = true;
+          }
+        }
+      });
+      
+      if (hasUnconfirmedInput) {
+        const message = document.getElementById('message');
+        message.textContent = '請點擊「確定」按鈕確認您的詳細描述';
+        message.className = 'message error';
+        message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      
+      // 如果有記錄列表，使用批量提交
+      if (allRecords.length > 0) {
+        await submitAllRecords();
+      } else {
+        // 沒有記錄列表，直接提交當前表單
+        await submitCurrentForm();
+      }
+    });
+    
+    // 批量提交所有記錄
+    async function submitAllRecords() {
+      if (allRecords.length === 0) {
+        return;
+      }
+      
+      const message = document.getElementById('message');
+      const submitAllBtn = document.getElementById('submitAllBtn');
+      const submitAllText = document.getElementById('submitAllText');
+      
+      submitAllBtn.disabled = true;
+      submitAllText.innerHTML = '<span class="loading"></span>提交中...';
+      message.textContent = '請稍候... 正在提交所有記錄';
+      message.className = 'message info';
+      
+      let successCount = 0;
+      let failCount = 0;
+      
+      for (const record of allRecords) {
+        const formData = new FormData();
+        formData.append('name', record.name);
+        formData.append('grade', record.grade);
+        formData.append('studentId', record.studentId);
+        formData.append('type', '提交問題');
+        formData.append('problems', record.problemsText);
+        formData.append('qty', '');
+        formData.append('remark', '');
+        
+        try {
+          const response = await fetch(apiUrl, { 
+            method: 'POST', 
+            body: formData 
+          });
+          const text = await response.text();
+          
+          // 後端成功返回 "OK"，失敗返回 "ERROR"
+          if (response.ok && text.includes('OK')) {
+            successCount++;
+          } else {
+            failCount++;
+          }
+        } catch (error) {
+          failCount++;
+        }
+      }
+      
+      if (failCount === 0) {
+        // 全部成功
+        window.location.href = 'problem-success.html';
+      } else {
+        // 有失敗記錄，跳轉到錯誤頁面
+        window.location.href = 'error.html';
+      }
+    }
+    
+    // 提交當前表單（單條記錄）
+    async function submitCurrentForm() {
+      const message = document.getElementById('message');
+      const submitAllBtn = document.getElementById('submitAllBtn');
+      const submitAllText = document.getElementById('submitAllText');
+      
+      submitAllBtn.disabled = true;
+      submitAllText.innerHTML = '<span class="loading"></span>提交中...';
+      message.textContent = '請稍候... 正在提交問題報告';
+      message.className = 'message info';
+      
+      // 收集勾選的問題及詳細描述
+      const checkedProblems = [];
+      document.querySelectorAll('.problem-checkbox:checked').forEach(cb => {
+        const label = cb.nextElementSibling.textContent;
+        const inputId = cb.getAttribute('data-input');
+        
+        if (inputId && (inputId === 'appInput' || inputId === 'otherInput')) {
+          const inputGroup = document.getElementById(inputId);
+          const detailInput = inputGroup.querySelector('.detail-text');
+          if (detailInput && detailInput.value.trim()) {
+            checkedProblems.push(`${label}：${detailInput.value.trim()}`);
+          } else {
+            checkedProblems.push(label);
+          }
+        } else {
+          checkedProblems.push(label);
+        }
+      });
+      
+      const problemsText = checkedProblems.join('\n');
+      
+      const formData = new FormData();
+      formData.append('name', document.querySelector('input[name="name"]').value);
+      formData.append('grade', document.querySelector('select[name="grade"]').value);
+      formData.append('studentId', document.querySelector('input[name="studentId"]').value);
+      formData.append('type', '提交問題');
+      formData.append('problems', problemsText);
+      formData.append('qty', '');
+      formData.append('remark', '');
+      
+      try {
+        const response = await fetch(apiUrl, { 
+          method: 'POST', 
+          body: formData 
+        });
+        const text = await response.text();
+        
+        if (response.ok && text.includes('OK')) {
+          window.location.href = 'problem-success.html';
+        } else {
+          window.location.href = 'error.html';
+        }
+      } catch (error) {
+        window.location.href = 'error.html';
+      }
+    }
+
+    // Form submission (保留原有的單條提交功能，但隱藏)
+    document.getElementById('problemForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const message = document.getElementById('message');
+      const submitBtn = document.getElementById('submitBtn');
+      const btnText = document.getElementById('btnText');
+      
+      // 收集勾選的問題及詳細描述
+      const problems = [];
+      document.querySelectorAll('.problem-checkbox:checked').forEach(cb => {
+        const inputId = cb.getAttribute('data-input');
+        const inputGroup = document.getElementById(inputId);
+        const detailText = inputGroup ? inputGroup.querySelector('.detail-text') : null;
+        const detail = detailText ? detailText.value.trim() : '';
+        
+        if (detail) {
+          problems.push(cb.value + '：' + detail);
+        } else {
+          problems.push(cb.value);
+        }
+      });
+      
+      // 檢查是否至少選擇一個問題
+      if (problems.length === 0) {
+        message.textContent = '請至少選擇一個問題';
+        message.className = 'message error';
+        return;
+      }
+      
+      // 準備表單數據
+      const formData = new FormData(this);
+      formData.set('type', '提交問題');
+      formData.set('problems', problems.join('；'));
+      formData.set('qty', '');
+      formData.set('remark', '');
+      
+      let isTimeout = false;
+
+      // Disable submit button and show loading
+      submitBtn.disabled = true;
+      btnText.innerHTML = '<span class="loading"></span>提交中...';
+      message.textContent = '請稍候... 正在提交中';
+      message.className = 'message info';
+
+      const timeoutId = setTimeout(() => {
+        isTimeout = true;
+        message.textContent = '伺服器繁忙，請稍後再試';
+        message.className = 'message error';
+        submitBtn.disabled = false;
+        btnText.innerHTML = '提交問題報告';
+      }, 15000);
+
+      try {
+        const response = await fetch(apiUrl, { 
+          method: 'POST', 
+          body: formData 
+        });
+        const text = await response.text();
+        
+        if (isTimeout) return;
+        clearTimeout(timeoutId);
+        
+        if (text.trim() === "OK") {
+          message.textContent = '提交成功！正在跳轉...';
+          message.className = 'message success';
+          setTimeout(() => {
+            window.location.href = "problem-success.html";
+          }, 1500);
+        } else {
+          message.textContent = '提交失敗，請稍後再試';
+          message.className = 'message error';
+          submitBtn.disabled = false;
+          btnText.innerHTML = '提交問題報告';
+        }
+      } catch (error) {
+        if (isTimeout) return;
+        clearTimeout(timeoutId);
+        message.textContent = '提交失敗，請稍後再試';
+        message.className = 'message error';
+        submitBtn.disabled = false;
+        btnText.innerHTML = '提交問題報告';
+      }
+    });
+
+    // Go back to home
+    function goBack() {
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>
+
