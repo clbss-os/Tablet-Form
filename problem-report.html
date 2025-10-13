@@ -422,6 +422,7 @@
           <p class="form-description">請選擇您遇到的問題，可以選擇多個選項</p>
           
           <div class="checkbox-container">
+            <!-- 第1-2行：4個選項用grid -->
             <div class="checkbox-grid">
               <label class="checkbox-label">
                 <input type="checkbox" class="problem-checkbox" data-input="batteryInput" value="電池問題">
@@ -439,33 +440,39 @@
               </label>
               
               <label class="checkbox-label">
-                <input type="checkbox" class="problem-checkbox" data-input="appInput" value="程式問題">
-                <span>程式問題（程式相關）</span>
-              </label>
-              
-              <label class="checkbox-label">
                 <input type="checkbox" class="problem-checkbox" data-input="powerInput" value="開不到機">
                 <span>開不到機（無法開機）</span>
               </label>
-              
-              <label class="checkbox-label">
-                <input type="checkbox" class="problem-checkbox" data-input="otherInput" value="其他">
-                <span>其他</span>
-              </label>
             </div>
             
-            <!-- 只有程式問題和其他才有輸入框 -->
-            <div class="hidden problem-detail-input" id="appInput" style="margin-top: 1rem;">
-              <textarea class="detail-text" placeholder="請詳細描述程式問題" rows="3" style="width: 100%; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem; resize: vertical; font-family: inherit;"></textarea>
-              <div style="text-align: right; margin-top: 0.5rem;">
-                <button type="button" class="confirm-detail-btn" data-problem="程式問題" style="background: #10b981; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 8px; font-size: 0.9rem; cursor: pointer; font-weight: 500;">確定</button>
+            <!-- 第3行：程式問題和其他 2列並排 -->
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-top: 1rem;">
+              <!-- 程式問題 -->
+              <div>
+                <label class="checkbox-label">
+                  <input type="checkbox" class="problem-checkbox" data-input="appInput" value="程式問題">
+                  <span>程式問題（請說明）</span>
+                </label>
+                <div class="hidden problem-detail-input" id="appInput" style="margin-top: 0.75rem;">
+                  <textarea class="detail-text" placeholder="請詳細描述程式問題" rows="3" style="width: 100%; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem; resize: vertical; font-family: inherit;"></textarea>
+                  <div style="margin-top: 0.5rem;">
+                    <button type="button" class="confirm-detail-btn" data-problem="程式問題" style="background: #10b981; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 8px; font-size: 0.9rem; cursor: pointer; font-weight: 500; width: 100%;">確定</button>
+                  </div>
+                </div>
               </div>
-            </div>
-            
-            <div class="hidden problem-detail-input" id="otherInput" style="margin-top: 1rem;">
-              <textarea class="detail-text" placeholder="請輸入其他問題" rows="3" style="width: 100%; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem; resize: vertical; font-family: inherit;"></textarea>
-              <div style="text-align: right; margin-top: 0.5rem;">
-                <button type="button" class="confirm-detail-btn" data-problem="其他" style="background: #10b981; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 8px; font-size: 0.9rem; cursor: pointer; font-weight: 500;">確定</button>
+              
+              <!-- 其他問題 -->
+              <div>
+                <label class="checkbox-label">
+                  <input type="checkbox" class="problem-checkbox" data-input="otherInput" value="其他">
+                  <span>其他</span>
+                </label>
+                <div class="hidden problem-detail-input" id="otherInput" style="margin-top: 0.75rem;">
+                  <textarea class="detail-text" placeholder="請輸入其他問題" rows="3" style="width: 100%; padding: 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem; resize: vertical; font-family: inherit;"></textarea>
+                  <div style="margin-top: 0.5rem;">
+                    <button type="button" class="confirm-detail-btn" data-problem="其他" style="background: #10b981; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 8px; font-size: 0.9rem; cursor: pointer; font-weight: 500; width: 100%;">確定</button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -732,7 +739,28 @@
           displayRecords();
           if (allRecords.length === 0) {
             document.getElementById('submitAllBtn').style.display = 'none';
-            document.getElementById('message').textContent = '';
+            const message = document.getElementById('message');
+            message.textContent = '';
+            message.className = '';
+            
+            // 清除所有checkbox的勾選狀態
+            document.querySelectorAll('.problem-checkbox').forEach(cb => {
+              cb.checked = false;
+            });
+            
+            // 隱藏所有輸入框
+            document.querySelectorAll('.problem-detail-input').forEach(input => {
+              input.classList.add('hidden');
+              const textarea = input.querySelector('.detail-text');
+              if (textarea) textarea.value = '';
+            });
+            
+            // 重新啟用所有確定按鈕
+            document.querySelectorAll('.confirm-detail-btn').forEach(btn => {
+              btn.disabled = false;
+              btn.style.opacity = '1';
+              btn.style.cursor = 'pointer';
+            });
           }
         };
         
