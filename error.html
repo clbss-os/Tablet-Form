@@ -6,14 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     /* Reset and Base Styles */
-    @keyframes gradientShift {
-      0%, 100% {
-        background-position: 0% 50%;
-      }
-      50% {
-        background-position: 100% 50%;
-      }
-    }
     *, *::before, *::after {
       margin: 0;
       padding: 0;
@@ -22,9 +14,7 @@
 
     body {
       font-family: 'Microsoft JhengHei', '微軟正黑體', 'PingFang TC', 'Helvetica Neue', Arial, sans-serif;
-      background: linear-gradient(135deg, #064e3b 0%, #065f46 25%, #047857 50%, #059669 75%, #10b981 100%);
-      background-size: 400% 400%;
-      animation: gradientShift 15s ease infinite;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #2563eb 100%);
       min-height: 100vh;
       color: #1f2937;
       line-height: 1.6;
@@ -52,7 +42,6 @@
 
     /* Header */
     .header {
-      border-bottom: 2px solid #e5e7eb;
       background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
       padding: 1rem 0;
@@ -95,7 +84,6 @@
     }
 
     .school-name {
-      color: #1e40af;
       color: #1e3a8a;
       font-size: 1.5rem;
       font-weight: bold;
@@ -103,7 +91,6 @@
     }
 
     .school-name-en {
-      color: #10b981;
       color: #6b7280;
       font-size: 0.9rem;
       margin-top: 2px;
@@ -121,8 +108,8 @@
     }
 
     .error-card {
-      background: #ffffff;
-      /* backdrop-filter removed */
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
       border-radius: 20px;
       padding: 3rem;
       max-width: 600px;
@@ -159,7 +146,7 @@
       align-items: center;
       justify-content: center;
       font-size: 3rem;
-      color: #1e40af;
+      color: white;
       box-shadow: 0 8px 24px rgba(239, 68, 68, 0.3);
       animation: errorShake 0.8s ease-out;
       position: relative;
@@ -268,7 +255,7 @@
 
     .action-btn {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
-      color: #1e40af;
+      color: white;
       border: none;
       border-radius: 12px;
       padding: 1rem 2rem;
@@ -358,8 +345,8 @@
     }
 
     .countdown-number {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #1e40af;
+      background: linear-gradient(135deg, #3b82f6, #1e40af);
+      color: white;
       padding: 0.5rem 1rem;
       border-radius: 8px;
       min-width: 3rem;
@@ -382,7 +369,7 @@
       right: 1rem;
       background: rgba(59, 130, 246, 0.1);
       color: #1e40af;
-      border: 2px solid rgba(16, 185, 129, 0.25);
+      border: 2px solid rgba(59, 130, 246, 0.2);
       border-radius: 20px;
       padding: 0.5rem 1rem;
       font-size: 0.875rem;
@@ -393,19 +380,18 @@
     }
 
     .lang-switcher:hover {
-      background: rgba(16, 185, 129, 0.15);
-      border-color: #10b981;
+      background: rgba(59, 130, 246, 0.15);
+      border-color: #3b82f6;
       transform: translateY(-1px);
     }
 
     /* Footer */
     .footer {
-      background: linear-gradient(135deg, #047857 0%, #059669 100%);
-      color: #ffffff;
+      background: rgba(30, 58, 138, 0.95);
+      color: white;
       text-align: center;
-      padding: 2.5rem;
-      margin-top: 4rem;
-      border-top: none;
+      padding: 2rem;
+      backdrop-filter: blur(10px);
     }
 
     .footer-content {
@@ -447,7 +433,6 @@
       }
 
       .school-name {
-      color: #1e40af;
         font-size: 1.2rem;
       }
 
