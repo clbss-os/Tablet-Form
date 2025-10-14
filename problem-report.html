@@ -74,7 +74,7 @@
     }
 
     .main-container {
-      max-width: 800px;
+      max-width: 1000px;
       margin: 2rem auto;
       padding: 0 2rem;
     }
@@ -334,9 +334,26 @@
       to { transform: rotate(360deg); }
     }
 
+    /* iPad 橫向和較大平板 */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .main-container {
+        max-width: 90%;
+        padding: 0 1.5rem;
+      }
+
+      .form-card {
+        padding: 2.5rem 2rem;
+      }
+    }
+
+    /* iPad 直向和小平板 */
     @media (max-width: 768px) {
       .checkbox-grid {
         grid-template-columns: 1fr;
+      }
+
+      .special-problems-grid {
+        grid-template-columns: 1fr !important;
       }
 
       .form-card {
@@ -346,6 +363,18 @@
       .form-title {
         font-size: 1.5rem;
       }
+    }
+
+    /* 確保 select 元素在所有裝置上正確顯示 */
+    select {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"%3E%3Cpath fill="%236b7280" d="M6 9L1 4h10z"/%3E%3C/svg%3E');
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 12px;
+      padding-right: 2.5rem;
     }
   </style>
 </head>
@@ -413,7 +442,7 @@
         <!-- 學號 -->
         <div class="form-group">
           <label for="studentId" class="form-label">學號</label>
-          <input type="text" name="studentId" id="studentId" required placeholder="請輸入學號，例如：12345">
+          <input type="text" name="studentId" id="studentId" required placeholder="請輸入學號，可輸入多個學號並用逗號分隔，例如：12, 13, 14">
         </div>
 
         <!-- 問題類型 -->
@@ -446,7 +475,7 @@
             </div>
             
             <!-- 第3行：程式問題和其他 2列並排 -->
-            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-top: 1rem;">
+            <div class="special-problems-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-top: 1rem;">
               <!-- 程式問題 -->
               <div>
                 <label class="checkbox-label">
@@ -499,7 +528,7 @@
   </div>
 
   <script>
-    const apiUrl = "https://script.google.com/macros/s/AKfycbyfqF1Pzd6HTM79MupvJusJs4yFT5CSdt-4mmw9nr1Wprrga28-SbDN8gXnbT2Gsrn_/exec";
+    const apiUrl = "https://script.google.com/macros/s/AKfycbzQGNf_AtNOmBuWe8Dix2p_0NYBI1gz6QZa5_lIwMmf5Uh_quNhtwZNU_u7u7n-54aaHA/exec";
 
     // Real-time clock
     function updateTime() {
@@ -524,6 +553,11 @@
           if (hasInput && inputGroup) {
             // 顯示輸入框
             inputGroup.classList.remove('hidden');
+            // 聚焦到輸入框
+            const textarea = inputGroup.querySelector('.detail-text');
+            if (textarea) {
+              setTimeout(() => textarea.focus(), 100);
+            }
             // 有輸入框的問題，等待用戶點擊確定按鈕
           } else {
             // 沒有輸入框的問題，直接添加記錄
@@ -535,6 +569,13 @@
             const inputField = inputGroup.querySelector('.detail-text');
             if (inputField) {
               inputField.value = '';
+              // 移除紅色邊框
+              inputField.style.borderColor = '#e5e7eb';
+            }
+            // 移除確認訊息
+            const confirmMessage = inputGroup.querySelector('.confirm-message');
+            if (confirmMessage) {
+              confirmMessage.remove();
             }
           }
         }
@@ -584,6 +625,9 @@
         const textarea = this.parentElement.previousElementSibling;
         
         if (textarea && textarea.value.trim()) {
+          // 移除紅色邊框
+          textarea.style.borderColor = '#10b981';
+          
           // 顯示確認訊息
           const confirmDiv = document.createElement('div');
           confirmDiv.style.cssText = 'margin-top: 0.5rem; padding: 0.75rem; background: #d1fae5; border: 1px solid #10b981; border-radius: 8px; color: #065f46; font-size: 0.9rem;';
@@ -599,18 +643,27 @@
           confirmDiv.className = 'confirm-message';
           this.parentElement.parentElement.appendChild(confirmDiv);
           
-          // 禁用確定按鈕
-          this.disabled = true;
-          this.style.opacity = '0.5';
-          this.style.cursor = 'not-allowed';
+          // 清除錯誤訊息
+          const message = document.getElementById('message');
+          if (message.classList.contains('error')) {
+            message.textContent = '';
+            message.className = 'message';
+          }
           
           // 自動添加記錄到列表
           setTimeout(() => autoAddRecord(), 300);
         } else {
-          // 沒有填寫，提示用戶
+          // 沒有填寫，顯示紅色邊框和提示
+          textarea.style.borderColor = '#ef4444';
+          textarea.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.1)';
+          
           const message = document.getElementById('message');
-          message.textContent = '請填寫詳細描述';
+          message.textContent = '⚠️ 請填寫「' + problemType + '」的詳細描述';
           message.className = 'message error';
+          message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          
+          // 聚焦到輸入框
+          textarea.focus();
         }
       });
     });
@@ -628,20 +681,44 @@
       const studentId = document.getElementById('studentId').value.trim();
       
       if (!grade) {
-        message.textContent = '請選擇班級';
+        const gradeSelect = document.getElementById('grade');
+        gradeSelect.style.borderColor = '#ef4444';
+        gradeSelect.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.1)';
+        message.textContent = '⚠️ 請選擇班級';
         message.className = 'message error';
+        gradeSelect.focus();
+        setTimeout(() => {
+          gradeSelect.style.borderColor = '#e5e7eb';
+          gradeSelect.style.boxShadow = 'none';
+        }, 3000);
         return;
       }
       
       if (!name || !/^[A-Za-z]+$/.test(name) || name.length < 2) {
-        message.textContent = '請輸入正確的姓名縮寫（2個或以上英文字母）';
+        const nameInput = document.getElementById('name');
+        nameInput.style.borderColor = '#ef4444';
+        nameInput.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.1)';
+        message.textContent = '⚠️ 請輸入正確的姓名縮寫（2個或以上英文字母）';
         message.className = 'message error';
+        nameInput.focus();
+        setTimeout(() => {
+          nameInput.style.borderColor = '#e5e7eb';
+          nameInput.style.boxShadow = 'none';
+        }, 3000);
         return;
       }
       
       if (!studentId) {
-        message.textContent = '請輸入學號';
+        const studentIdInput = document.getElementById('studentId');
+        studentIdInput.style.borderColor = '#ef4444';
+        studentIdInput.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.1)';
+        message.textContent = '⚠️ 請輸入學號';
         message.className = 'message error';
+        studentIdInput.focus();
+        setTimeout(() => {
+          studentIdInput.style.borderColor = '#e5e7eb';
+          studentIdInput.style.boxShadow = 'none';
+        }, 3000);
         return;
       }
       

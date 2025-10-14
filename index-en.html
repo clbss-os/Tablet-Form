@@ -95,7 +95,7 @@
 
     /* Main Container */
     .main-container {
-      max-width: 800px;
+      max-width: 1000px;
       margin: 2rem auto;
       padding: 0 2rem;
       position: relative;
@@ -433,6 +433,24 @@
     }
 
     /* Responsive Design */
+    /* iPad Landscape and Larger Tablets */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .main-container {
+        max-width: 90%;
+        padding: 0 1.5rem;
+      }
+
+      .form-card {
+        padding: 2.5rem 2rem;
+      }
+
+      .radio-group {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+    }
+
+    /* iPad Portrait and Small Tablets */
     @media (max-width: 768px) {
       .header-content {
         padding: 0 1rem;
@@ -478,6 +496,7 @@
       }
     }
 
+    /* Small Screen Phones */
     @media (max-width: 480px) {
       .form-card {
         padding: 1.5rem 1rem;
@@ -491,6 +510,27 @@
         font-size: 0.9rem;
         padding: 0.6rem 1.2rem;
       }
+
+      .school-name {
+        font-size: 1rem;
+      }
+
+      .logo-icon {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    /* Ensure select elements display correctly on all devices */
+    select {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"%3E%3Cpath fill="%236b7280" d="M6 9L1 4h10z"/%3E%3C/svg%3E');
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 12px;
+      padding-right: 2.5rem;
     }
 
     /* Loading Animation */
@@ -660,7 +700,7 @@
   </footer>
 
   <script>
-    const apiUrl = "https://script.google.com/macros/s/AKfycbyfqF1Pzd6HTM79MupvJusJs4yFT5CSdt-4mmw9nr1Wprrga28-SbDN8gXnbT2Gsrn_/exec";
+    const apiUrl = "https://script.google.com/macros/s/AKfycbzQGNf_AtNOmBuWe8Dix2p_0NYBI1gz6QZa5_lIwMmf5Uh_quNhtwZNU_u7u7n-54aaHA/exec";
 
     // Real-time clock
     function updateTime() {

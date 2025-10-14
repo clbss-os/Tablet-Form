@@ -74,7 +74,7 @@
     }
 
     .main-container {
-      max-width: 800px;
+      max-width: 1000px;
       margin: 2rem auto;
       padding: 0 2rem;
     }
@@ -334,9 +334,26 @@
       to { transform: rotate(360deg); }
     }
 
+    /* iPad Landscape and Larger Tablets */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .main-container {
+        max-width: 90%;
+        padding: 0 1.5rem;
+      }
+
+      .form-card {
+        padding: 2.5rem 2rem;
+      }
+    }
+
+    /* iPad Portrait and Small Tablets */
     @media (max-width: 768px) {
       .checkbox-grid {
         grid-template-columns: 1fr;
+      }
+
+      .special-problems-grid {
+        grid-template-columns: 1fr !important;
       }
 
       .form-card {
@@ -346,6 +363,18 @@
       .form-title {
         font-size: 1.5rem;
       }
+    }
+
+    /* Ensure select elements display correctly on all devices */
+    select {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image: url('data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"%3E%3Cpath fill="%236b7280" d="M6 9L1 4h10z"/%3E%3C/svg%3E');
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 12px;
+      padding-right: 2.5rem;
     }
   </style>
 </head>
@@ -413,7 +442,7 @@
         <!-- Student ID -->
         <div class="form-group">
           <label for="studentId" class="form-label">Student ID</label>
-          <input type="text" name="studentId" id="studentId" required placeholder="Please enter student ID, e.g.: 12345">
+          <input type="text" name="studentId" id="studentId" required placeholder="Enter student ID(s), separate multiple IDs with commas, e.g.: 12, 13, 14">
         </div>
 
         <!-- 問題類型 -->
@@ -446,7 +475,7 @@
             </div>
             
             <!-- Row 3: App Issue and Other side by side -->
-            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-top: 1rem;">
+            <div class="special-problems-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-top: 1rem;">
               <!-- App Issue -->
               <div>
                 <label class="checkbox-label">
@@ -499,7 +528,7 @@
   </div>
 
   <script>
-    const apiUrl = "https://script.google.com/macros/s/AKfycbyfqF1Pzd6HTM79MupvJusJs4yFT5CSdt-4mmw9nr1Wprrga28-SbDN8gXnbT2Gsrn_/exec";
+    const apiUrl = "https://script.google.com/macros/s/AKfycbzQGNf_AtNOmBuWe8Dix2p_0NYBI1gz6QZa5_lIwMmf5Uh_quNhtwZNU_u7u7n-54aaHA/exec";
 
     // Real-time clock
     function updateTime() {
@@ -522,14 +551,16 @@
         
         if (this.checked) {
           if (hasInput && inputGroup) {
-            // 顯示輸入框
+            // Show input field
             inputGroup.classList.remove('hidden');
-            // 為詳細輸入框添加失焦監聽器
-            const inputField = inputGroup.querySelector('.detail-text');
-            if (inputField) {
+            // Focus on textarea
+            const textarea = inputGroup.querySelector('.detail-text');
+            if (textarea) {
+              setTimeout(() => textarea.focus(), 100);
             }
+            // Wait for user to click confirm button
           } else {
-            // 沒有輸入框的問題，直接添加記錄
+            // No input field, add record directly
             setTimeout(() => autoAddRecord(), 100);
           }
         } else {
@@ -538,6 +569,13 @@
             const inputField = inputGroup.querySelector('.detail-text');
             if (inputField) {
               inputField.value = '';
+              // Remove red border
+              inputField.style.borderColor = '#e5e7eb';
+            }
+            // Remove confirmation message
+            const confirmMessage = inputGroup.querySelector('.confirm-message');
+            if (confirmMessage) {
+              confirmMessage.remove();
             }
           }
         }
@@ -587,6 +625,9 @@
         const textarea = this.parentElement.previousElementSibling;
         
         if (textarea && textarea.value.trim()) {
+          // Remove red border
+          textarea.style.borderColor = '#10b981';
+          
           // Show confirmation message
           const confirmDiv = document.createElement('div');
           confirmDiv.style.cssText = 'margin-top: 0.5rem; padding: 0.75rem; background: #d1fae5; border: 1px solid #10b981; border-radius: 8px; color: #065f46; font-size: 0.9rem;';
@@ -602,18 +643,27 @@
           confirmDiv.className = 'confirm-message';
           this.parentElement.parentElement.appendChild(confirmDiv);
           
-          // Disable confirm button
-          this.disabled = true;
-          this.style.opacity = '0.5';
-          this.style.cursor = 'not-allowed';
+          // Clear error message
+          const message = document.getElementById('message');
+          if (message.classList.contains('error')) {
+            message.textContent = '';
+            message.className = 'message';
+          }
           
           // Auto add record to list
           setTimeout(() => autoAddRecord(), 300);
         } else {
-          // Not filled in, prompt user
+          // Show red border and warning
+          textarea.style.borderColor = '#ef4444';
+          textarea.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.1)';
+          
           const message = document.getElementById('message');
-          message.textContent = 'Please fill in the details';
+          message.textContent = '⚠️ Please fill in the detailed description for "' + problemType + '"';
           message.className = 'message error';
+          message.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          
+          // Focus on textarea
+          textarea.focus();
         }
       });
     });
